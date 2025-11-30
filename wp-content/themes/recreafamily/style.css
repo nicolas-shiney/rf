@@ -1,0 +1,613 @@
+/*
+Theme Name: Récréa Family
+Theme URI: https://recreafamily.fr
+Author: Mei
+Description: Custom theme for Récréa Family booking platform
+Version: 1.0
+Created: 2025-11-26 20:50
+*/
+
+:root {
+    /* Approx colors – tweak with browser dev tools until they match the logo */
+    --rf-piscine:      #2093ab;  /* blue */
+    --rf-mercredi:     #feb114;  /* yellow */
+    --rf-stages:       #f35630;  /* orange */
+    --rf-anniversaire: #65a540;  /* green */
+    --rf-location:     #977c78;  /* grey */
+    --rf-activite:     #8b3e68;  /* purple */
+
+    --rf-bg-soft:      #f8f9fb;  /* generic very light background */
+
+    --rf-piscine-soft:      rgba(45,156,219,0.06);  /* blue */
+    --rf-mercredi-soft:     rgba(246,201,68,0.1);   /* yellow */
+    --rf-stages-soft:       rgba(242,153,74,0.08);  /* orange */
+    --rf-anniversaire-soft: rgba(39,174,96,0.08);   /* green */
+    --rf-location-soft:     rgba(149,165,166,0.08); /* grey */
+    --rf-activite-soft:     rgba(100,66,84,0.08);   /* purple */
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+}
+
+body {
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #1f2735;
+    background-color: #f9fbfd;
+    line-height: 1.7;
+    min-height: 100vh;
+}
+
+p {
+    color: inherit;
+    margin-bottom: 1rem;
+}
+
+strong {
+    font-weight: 700;
+}
+
+a {
+    color: var(--rf-piscine);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover,
+a:focus {
+    color: var(--rf-activite);
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+section {
+    padding: clamp(3rem, 5vw, 5rem) 0;
+}
+
+section.bg-light {
+    background-color: #fefefe;
+}
+
+.card {
+    border: none;
+    border-radius: 1.25rem;
+    box-shadow: 0 15px 45px rgba(15, 23, 42, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 55px rgba(15, 23, 42, 0.15);
+}
+
+.card h3,
+.card .card-title {
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+}
+
+.card .card-text,
+.card p {
+    color: #4d566a;
+}
+
+.card ul {
+    padding-left: 1.25rem;
+    color: #4d566a;
+}
+
+.card ul li {
+    margin-bottom: 0.15rem;
+}
+
+.rf-section-heading {
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.rf-section-subtitle {
+    max-width: 680px;
+    margin: 0 auto;
+    color: #5f6c86;
+}
+
+.rf-highlight {
+    background: linear-gradient(90deg, rgba(32,147,171,0.12), rgba(243,86,48,0.12));
+    border-radius: 999px;
+    padding: 0.15rem 0.85rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    color: #2d445e;
+}
+
+.rf-section-note {
+    font-size: 0.95rem;
+    color: #5f6c86;
+    border-left: 3px solid var(--rf-piscine);
+    padding-left: 0.75rem;
+}
+
+.rf-card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 0.75rem;
+}
+
+.shadow-soft {
+    box-shadow: 0 15px 40px rgba(15, 23, 42, 0.08);
+}
+
+/* Text colors */
+.rf-text-piscine      { color: var(--rf-piscine) !important; }
+.rf-text-mercredi     { color: var(--rf-mercredi) !important; }
+.rf-text-stages       { color: var(--rf-stages) !important; }
+.rf-text-anniversaire { color: var(--rf-anniversaire) !important; }
+.rf-text-location     { color: var(--rf-location) !important; }
+.rf-text-activite     { color: var(--rf-activite) !important; }
+
+/* Soft background variants */
+.rf-bg-piscine-soft      { background-color: rgba(45,156,219,0.06); }
+.rf-bg-mercredi-soft     { background-color: rgba(246,201,68,0.1); }
+.rf-bg-stages-soft       { background-color: rgba(242,153,74,0.08); }
+.rf-bg-anniversaire-soft { background-color: rgba(39,174,96,0.08); }
+.rf-bg-location-soft     { background-color: rgba(149,165,166,0.08); }
+.rf-bg-activite-soft     { background-color: rgba(100,66,84,0.08); }
+
+/* Pills / badges with rounded corners */
+.rf-pill {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.rf-pill + .rf-pill {
+    margin-left: 0.35rem;
+}
+
+.rf-pill-piscine      { background-color: var(--rf-piscine);      color: #fff; }
+.rf-pill-mercredi     { background-color: var(--rf-mercredi);     color: #000; }
+.rf-pill-stages       { background-color: var(--rf-stages);       color: #fff; }
+.rf-pill-anniversaire { background-color: var(--rf-anniversaire); color: #fff; }
+.rf-pill-location     { background-color: var(--rf-location);     color: #fff; }
+.rf-pill-activite     { background-color: var(--rf-activite);     color: #fff; }
+
+.rf-pill-location {
+    background-color: var(--rf-location-soft);
+    color: #4c3c3a;
+    border: 1px solid rgba(76, 60, 58, 0.2);
+}
+
+.badge {
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+/* Little colored strip on top of cards */
+.rf-card-strip {
+    border-top-width: 4px !important;
+    border-top-style: solid !important;
+}
+
+.rf-card-piscine      { border-top-color: var(--rf-piscine) !important; }
+.rf-card-mercredi     { border-top-color: var(--rf-mercredi) !important; }
+.rf-card-stages       { border-top-color: var(--rf-stages) !important; }
+.rf-card-anniversaire { border-top-color: var(--rf-anniversaire) !important; }
+.rf-card-location     { border-top-color: var(--rf-location) !important; }
+.rf-card-activite     { border-top-color: var(--rf-activite) !important; }
+
+.btn-rf-piscine {
+    background-color: var(--rf-piscine);
+    border-color: var(--rf-piscine);
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.btn-rf-piscine:hover {
+    background-color: #227ab0;
+    border-color: #227ab0;
+    color: #fff;
+}
+
+.rf-text-gradient {
+    background: linear-gradient(180deg,
+    var(--rf-stages),
+    var(--rf-mercredi),
+    var(--rf-piscine),
+    var(--rf-anniversaire)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* =========================
+   Navigation
+   ========================= */
+.rf-navbar {
+    background: linear-gradient(180deg, #ffffff, #f6f8fb);
+    color: #1c2230;
+    padding: 1.5rem 0;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+.rf-navbar::after {
+    content: "";
+    position: absolute;
+    bottom: -40px;
+    left: 0;
+    width: 100%;
+    height: 90px;
+    background: radial-gradient(ellipse at center,
+    rgba(32, 147, 171, 0.08),
+    transparent 70%);
+}
+
+.rf-brand {
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: inherit;
+    letter-spacing: 0.4px;
+}
+
+.rf-brand:hover {
+    color: var(--rf-piscine);
+    text-decoration: none;
+}
+
+.rf-brand img {
+    display: block;
+    max-height: 256px;
+    width: auto;
+}
+
+.rf-navbar .navbar {
+    width: 100%;
+}
+
+.rf-navbar .navbar-collapse {
+    flex-grow: 1;
+    align-items: flex-start;
+}
+
+.rf-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-left: 0;
+    margin-bottom: 0;
+}
+
+.rf-menu li {
+    list-style: none;
+}
+
+.rf-menu a {
+    display: block;           /* IMPORTANT: makes the link fill the area */
+    padding: 0.5rem 0.8rem;   /* increases click zone */
+    font-size: 1rem;
+    text-decoration: none;
+    font-weight: 600;
+    color: #253047;
+    border-radius: 6px;        /* soft pill effect */
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.rf-menu .current-menu-item > a,
+.rf-menu .current_page_item > a {
+    color: var(--rf-anniversaire);
+    background-color: var(--rf-anniversaire-soft);
+}
+
+.rf-menu a:hover,
+.rf-menu a:focus {
+    color: var(--rf-activite);
+    background-color: var(--rf-activite-soft);
+}
+
+.rf-actions {
+    gap: 0.75rem;
+}
+
+.rf-navbar .btn {
+    padding: 0.55rem 1rem;
+    font-size: 0.9rem;
+}
+
+.rf-navbar .btn-warning {
+    font-weight: 600;
+    color: #4b2f00;
+    box-shadow: 0 4px 12px rgba(255, 193, 7, 0.35);
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.rf-navbar .btn-warning:hover {
+    box-shadow: 0 6px 16px rgba(255, 193, 7, 0.4);
+}
+
+.rf-actions .btn:hover {
+    transform: translateY(-1px);
+    transition: 0.15s ease;
+}
+
+.rf-search-input {
+    min-width: 180px;
+    background-color: #ffffff;
+    border-color: #dbe1ea;
+    color: #1f2735;
+}
+
+.rf-search-input::placeholder {
+    color: #8892a6;
+}
+
+.rf-search-input:focus {
+    background-color: #ffffff;
+    border-color: var(--rf-piscine);
+    box-shadow: 0 0 0 0.15rem rgba(32, 147, 171, 0.2);
+}
+
+/* Pills / badges enhancements */
+.rf-price-card {
+    background: #fff;
+    border-radius: 1.5rem;
+    padding: 2rem;
+    box-shadow: 0 12px 30px rgba(18, 38, 63, 0.08);
+}
+
+#piscine .card {
+    min-height: 100%;
+}
+
+#piscine .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.rf-info-card {
+    background: #fff;
+    border-radius: 1.5rem;
+    padding: 1.75rem;
+    box-shadow: 0 12px 34px rgba(15, 23, 42, 0.08);
+}
+
+.rf-info-card h3 {
+    font-weight: 700;
+}
+
+.rf-info-card .btn {
+    margin-top: 1rem;
+}
+
+.rf-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+}
+
+.rf-stat {
+    background: rgba(255,255,255,0.7);
+    border-radius: 1rem;
+    padding: 1rem 1.25rem;
+    text-align: center;
+}
+
+.rf-stat strong {
+    display: block;
+    font-size: 1.4rem;
+}
+
+.rf-navbar .navbar-toggler {
+    border-color: rgba(31, 39, 53, 0.25);
+    padding: 0.35rem 0.55rem;
+}
+
+.rf-navbar .navbar-toggler:focus {
+    box-shadow: 0 0 0 0.15rem rgba(32, 147, 171, 0.25);
+}
+
+.rf-navbar .navbar-toggler-icon {
+    filter: invert(32%) sepia(8%) saturate(714%) hue-rotate(162deg) brightness(88%) contrast(87%);
+}
+
+@media (max-width: 767.98px) {
+    .rf-navbar {
+        padding: 1rem 0.75rem;
+    }
+
+    .custom-logo {
+        max-width: 120px;
+        max-height: 100px;
+        height: auto;
+    }
+
+    .hero-section {
+        text-align: center;
+        padding-top: 2rem !important;
+    }
+
+    .fc .fc-list-table td,
+    .fc .fc-list-table th {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.9rem;
+    }
+
+    .fc .fc-toolbar.fc-header-toolbar {
+        flex-wrap: wrap;
+        row-gap: 0.25rem;
+        justify-content: space-between;
+    }
+
+    .fc .fc-toolbar-title {
+        font-size: 1.05rem;
+        line-height: 1.2;
+    }
+
+    .fc .fc-button {
+        padding: 0.15rem 0.45rem;
+        font-size: 0.8rem;
+        border-radius: 0.4rem;
+    }
+
+    .fc .fc-button-group {
+        gap: 0.15rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .custom-logo {
+        max-width: 90px;
+        max-height: 70px;
+    }
+
+    .rf-navbar .navbar-collapse {
+        padding: 0.85rem;
+    }
+}
+
+
+/* Desktop / large screens – let the logo be nice and big */
+.custom-logo {
+    width: auto;
+    height: auto;
+    max-height: 160px;   /* adjust to taste */
+}
+
+@media (min-width: 992px) {
+    .rf-navbar {
+        padding: 2rem 0;
+    }
+
+    .rf-menu {
+        flex-direction: row;
+        gap: 2rem;
+        align-items: center;
+    }
+
+    .rf-menu a {
+        font-size: 1.05rem;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .card {
+        margin-bottom: 1.5rem;
+    }
+
+    section {
+        padding: 2.5rem 0;
+    }
+
+    .rf-navbar .navbar-collapse {
+        background-color: #fff;
+        border-radius: 1rem;
+        margin-top: 1rem;
+        padding: 1rem;
+        box-shadow: 0 20px 45px rgba(31, 39, 53, 0.12);
+    }
+
+    .rf-menu {
+        gap: 0.5rem;
+    }
+
+    .rf-menu li,
+    .rf-menu a {
+        width: 100%;
+    }
+
+    .rf-actions {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+.rf-bg-anniversaire-soft {
+    background-color: #f2f8f4;
+}
+
+.rf-card-anniversaire {
+    border-left: 4px solid var(--rf-anniversaire);
+}
+
+.btn-rf-anniversaire {
+    background-color: var(--rf-anniversaire);
+    border: none;
+    color: white;
+}
+
+.btn-rf-anniversaire:hover {
+    background-color: #5aa67f;
+}
+
+.rf-bg-stages-soft {
+    background-color: #f7fafc;
+}
+
+.rf-card-stages {
+    border-left: 4px solid var(--rf-stages, #ffb347); /* fallback orange-ish */
+}
+
+.btn-rf-stages {
+    background-color: var(--rf-stages, #ffb347);
+    border: none;
+    color: #fff;
+}
+
+.btn-rf-stages:hover {
+    background-color: #e89b2f;
+}
+
+
+/* ==== CLEAN, FINAL HEADER LOGO SYSTEM ==== */
+
+/* Default = desktop/tablet */
+.custom-logo {
+    height: 256px;       /* adjust here */
+    width: auto;
+    max-width: none;     /* override WP */
+}
+
+/* Medium screens (tablets vertical) */
+@media (max-width: 992px) {
+    .custom-logo {
+        height: 110px;
+    }
+}
+
+/* Small screens (phones) */
+@media (max-width: 768px) {
+    .custom-logo {
+        height: 90px;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 480px) {
+    .custom-logo {
+        height: 70px;
+    }
+}

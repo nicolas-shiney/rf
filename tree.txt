@@ -1,0 +1,40 @@
+.
+├── 2025-11-29_checkup.md
+├── AGENTS.md
+├── logo-recrea.png
+├── logo-recrea -squarre.png
+├── logo-recrea -squarre.xcf
+├── logo-recrea .xcf
+├── tree.txt
+└── wp-content
+    ├── plugins
+    │   └── recreafamily-core
+    │       ├── recreafamily-core.php
+    │       └── recreafamily-core_v2.php
+    └── themes
+        └── recreafamily
+            ├── 404.php
+            ├── assets
+            │   ├── css
+            │   └── js
+            │       ├── fullcalendar.index.global.min.js
+            │       └── planning.js
+            ├── bootstrap.min.css
+            ├── footer.php
+            ├── functions.php
+            ├── header.php
+            ├── index.php
+            ├── page.php
+            ├── style.css
+            ├── template-activite-layout-01.php
+            ├── template-activite-layout-02.php
+            ├── template-activite-layout-03.php
+            ├── template-anniversaires.php
+            ├── template-contact.php
+            ├── template-home.php
+            ├── template-mercredi.php
+            ├── template-piscine.php
+            ├── template-planning.php
+            └── template-stages.php
+
+9 directories, 29 files

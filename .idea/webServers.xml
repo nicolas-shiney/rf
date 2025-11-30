@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="WebServers">
+    <option name="servers">
+      <webServer id="07a75a91-ba4f-4489-b765-d17231036705" name="web-server" url="https://rf.shiney-studio.eu/">
+        <fileTransfer host="163.172.31.39" port="28020" rootFolder="/var/www/shiney-studio.eu_rf/wp-content/" accessType="SFTP" authAgent="true">
+          <advancedOptions>
+            <advancedOptions dataProtectionLevel="Private" shareSSLContext="true" />
+          </advancedOptions>
+          <option name="port" value="28020" />
+        </fileTransfer>
+      </webServer>
+    </option>
+  </component>
+</project>
